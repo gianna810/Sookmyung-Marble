@@ -55,6 +55,23 @@ static void printPlayerStatus(void)
     }
 }
 
+static void movePlayer(int player, int die)
+{
+    int step;
+    printf("%s rolled %d\n", playerName[player], die);
+    printf("Route: %s", smmObj_getName(smmdb_getData(LISTNO_NODE, position[player])));
+    for (step = 0; step < die; step++) {
+        void* node;
+        position[player] = (position[player] + 1) % board_nr;
+        node = smmdb_getData(LISTNO_NODE, position[player]);
+        printf(" -> %s", smmObj_getName(node));
+        if (smmObj_getType(node) == home) {
+            energy[player] += smmObj_getEnergy(node);
+        }
+    }
+    printf("\n");
+}
+
 int main(void)
 {
     int i;
@@ -70,6 +87,19 @@ int main(void)
         energy[i] = smmObj_getEnergy(smmdb_getData(LISTNO_NODE, 0));
         credit[i] = experimenting[i] = 0;
     }
-    printPlayerStatus();
+    /* Temporary movement test: Enter rolls, q ends the test. */
+    while ((i = getchar()) != '\n' && i != EOF) {}
+    i = 0;
+    for (;;) {
+        char command[32];
+        printPlayerStatus();
+        printf("\n%s's turn. Press Enter to roll or q to quit: ", playerName[i]);
+        fflush(stdout);
+        if (!fgets(command, sizeof(command), stdin) || command[0] == 'q') break;
+        if (command[0] != '\n') continue;
+        movePlayer(i, rand() % MAX_DIE + 1);
+        i = (i + 1) % player_nr;
+    }
+    printf("Movement test finished.\n");
     return 0;
 }
