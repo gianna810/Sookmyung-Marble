@@ -1,42 +1,26 @@
-﻿Board nodes: 16
-Food cards: 14
-Festival cards: 5
-Number of players (1-10): Player 1 name: Player 2 name: 
-=== Player status ===
-Eunji | Location: 우리집 | Energy: 18 | Credit: 0 | Experiment: No
-Mina | Location: 우리집 | Energy: 18 | Credit: 0 | Experiment: No
+﻿**********************
+Windows PowerShell 기록 시작
+시작 시간: 20261207215917
+사용자 이름: DESKTOP-S9SSBSB\giann
+RunAs 사용자: DESKTOP-S9SSBSB\giann
+구성 이름: 
+Machine: DESKTOP-S9SSBSB (Microsoft Windows NT 10.0.26300.0)
+호스트 응용 프로그램: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\giann\AppData\Local\Programs\Microsoft VS Code\661626d0e7\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+프로세스 ID: 20172
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+기록이 시작되었습니다. 출력 파일은 .\result.txt입니다.
+PS C:\cprogram\Sookmyung-Marble> .\marble.exe
 
-Eunji's turn. Press Enter to roll or q to quit: Eunji rolled 6
-Route: 우리집 -> 일반물리1 -> 까페 -> 신호및시스템 -> 점심시간 -> 전자기학 -> 버거집
-Restaurant: energy +6
-
-=== Player status ===
-Eunji | Location: 버거집 | Energy: 24 | Credit: 0 | Experiment: No
-Mina | Location: 우리집 | Energy: 18 | Credit: 0 | Experiment: No
-
-Mina's turn. Press Enter to roll or q to quit: 
-=== Player status ===
-Eunji | Location: 버거집 | Energy: 24 | Credit: 0 | Experiment: No
-Mina | Location: 우리집 | Energy: 18 | Credit: 0 | Experiment: No
-
-Mina's turn. Press Enter to roll or q to quit: Mina rolled 1
-Route: 우리집 -> 일반물리1
-Take 일반물리1? (y/n): 
-=== Player status ===
-Eunji | Location: 버거집 | Energy: 24 | Credit: 0 | Experiment: No
-Mina | Location: 일반물리1 | Energy: 18 | Credit: 0 | Experiment: No
-
-Eunji's turn. Press Enter to roll or q to quit: Eunji rolled 6
-Route: 버거집 -> 프로그래밍 -> 전자공학실험실 -> 물성전자 -> 학교축제 -> 통신이론 -> 실험시간
-Forced move: 실험시간 -> 전자공학실험실 | Experiment goal: 4
-
-=== Player status ===
-Eunji | Location: 전자공학실험실 | Energy: 24 | Credit: 0 | Experiment: Yes
-Mina | Location: 일반물리1 | Energy: 18 | Credit: 0 | Experiment: No
-
-Mina's turn. Press Enter to roll or q to quit: 
-=== Player status ===
-Eunji | Location: 전자공학실험실 | Energy: 24 | Credit: 0 | Experiment: Yes
-Mina | Location: 일반물리1 | Energy: 18 | Credit: 0 | Experiment: No
-
-Mina's turn. Press Enter to roll or q to quit: Game event test finished.
+PS C:\cprogram\Sookmyung-Marble> Stop-Transcript
+**********************
+Windows PowerShell 기록 끝
+종료 시간: 20261207220001
+**********************

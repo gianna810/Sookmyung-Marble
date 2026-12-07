@@ -13,6 +13,7 @@ static char playerName[MAX_PLAYER][MAX_CHARNAME];
 static int position[MAX_PLAYER], energy[MAX_PLAYER];
 static int credit[MAX_PLAYER], experimenting[MAX_PLAYER];
 static int experimentGoal[MAX_PLAYER];
+static int winner = -1;
 
 static int loadConfig(void)
 {
@@ -68,6 +69,10 @@ static void movePlayer(int player, int die)
         printf(" -> %s", smmObj_getName(node));
         if (smmObj_getType(node) == home) {
             energy[player] += smmObj_getEnergy(node);
+            if (credit[player] >= GRADUATE_CREDIT) {
+                winner = player;
+                break;
+            }
         }
     }
     printf("\n");
@@ -165,12 +170,26 @@ static void playTurn(int player)
         return;
     }
     movePlayer(player, die);
-    actionNode(player);
+    if (winner < 0) actionNode(player);
+}
+
+static void printGrades(int player)
+{
+    int list = LISTNO_OFFSET_GRADE + player;
+    printf("\n=== Graduation transcript: %s ===\n", playerName[player]);
+    printf("Lecture | Credit | Grade\n");
+    for (int j = 0; j < smmdb_len(list); j++) {
+        void* record = smmdb_getData(list, j);
+        printf("%s | %d | %s\n", smmObj_getName(record),
+               smmObj_getCredit(record), smmObj_getGradeName(smmObj_getGrade(record)));
+    }
+    printf("Total credits: %d\n", credit[player]);
 }
 
 int main(void)
 {
     int i;
+    setvbuf(stdout, NULL, _IONBF, 0);
     srand((unsigned)time(NULL));
     if (!loadConfig()) { printf("Configuration error.\n"); return 1; }
     printf("Board nodes: %d\nFood cards: %d\nFestival cards: %d\n", board_nr, food_nr, festival_nr);
@@ -183,19 +202,26 @@ int main(void)
         energy[i] = smmObj_getEnergy(smmdb_getData(LISTNO_NODE, 0));
         credit[i] = experimenting[i] = 0;
     }
-    /* Temporary movement test: Enter rolls, q ends the test. */
+    /* Enter rolls; q permits manual exit for testing. */
     while ((i = getchar()) != '\n' && i != EOF) {}
     i = 0;
     for (;;) {
         char command[32];
         printPlayerStatus();
-        printf("\n%s's turn. Press Enter to roll or q to quit: ", playerName[i]);
+        printf("\n%s's turn. Press Enter to roll, g for grades, or q to quit: ", playerName[i]);
         fflush(stdout);
         if (!fgets(command, sizeof(command), stdin) || command[0] == 'q') break;
+        if (command[0] == 'g') { printGrades(i); continue; }
         if (command[0] != '\n') continue;
         playTurn(i);
+        if (winner >= 0) break;
         i = (i + 1) % player_nr;
     }
-    printf("Game event test finished.\n");
+    if (winner >= 0) {
+        printf("\nCongratulations! %s graduated!\n", playerName[winner]);
+        printGrades(winner);
+    } else {
+        puts("Game ended without graduation.");
+    }
     return 0;
 }
