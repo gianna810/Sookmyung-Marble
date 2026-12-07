@@ -1,0 +1,7 @@
+﻿Board nodes: 16
+Food cards: 14
+Festival cards: 5
+Number of players (1-10): Player 1 name: Player 2 name: 
+=== Player status ===
+Eunji | Location: 우리집 | Energy: 18 | Credit: 0 | Experiment: No
+Mina | Location: 우리집 | Energy: 18 | Credit: 0 | Experiment: No

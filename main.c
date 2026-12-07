@@ -1,10 +1,3 @@
-//
-//  main.c
-//  SMMarble
-//
-//  Created by Juyeop Kim on 2023/11/05.
-//
-
 #include <time.h>
 #include <string.h>
 #include "smm_object.h"
@@ -15,157 +8,68 @@
 #define FOODFILEPATH "marbleFoodConfig.txt"
 #define FESTFILEPATH "marbleFestivalConfig.txt"
 
+static int board_nr, food_nr, festival_nr, player_nr;
+static char playerName[MAX_PLAYER][MAX_CHARNAME];
+static int position[MAX_PLAYER], energy[MAX_PLAYER];
+static int credit[MAX_PLAYER], experimenting[MAX_PLAYER];
 
-//board configuration parameters
-static int board_nr;
-static int food_nr;
-static int festival_nr;
-
-
-
-//function prototypes
-#if 0
-int isGraduated(void); //check if any player is graduated
-void generatePlayers(int n, int initEnergy); //generate a new player
-void printGrades(int player); //print grade history of the player
-void goForward(int player, int step); //make player go "step" steps on the board (check if player is graduated)
-void printPlayerStatus(void); //print all player status at the beginning of each turn
-float calcAverageGrade(int player); //calculate average grade of the player
-smmGrade_e takeLecture(int player, char *lectureName, int credit); //take the lecture (insert a grade of the player)
-void* findGrade(int player, char *lectureName); //find the grade from the player's grade history
-void printGrades(int player); //print all the grade history of the player
-#endif
-
-
-
-
-int rolldie(int player)
+static int loadConfig(void)
 {
-    char c;
-    printf(" Press any key to roll a die (press g to see grade): ");
-    c = getchar();
-    fflush(stdin);
-    
-#if 0
-    if (c == 'g')
-        printGrades(player);
-#endif
-    
-    return (rand()%MAX_DIE + 1);
-}
-
-
-//action code when a player stays at a node
-void actionNode(int player)
-{
-    switch(type)
-    {
-        //case lecture:
-        default:
-            break;
-    }
-}
-
-
-
-int main(int argc, const char * argv[]) {
-    
     FILE* fp;
     char name[MAX_CHARNAME];
-    int type;
-    int credit;
-    int energy;
-    
-    board_nr = 0;
-    food_nr = 0;
-    festival_nr = 0;
-    
-    srand(time(NULL));
-    
-    
-    //1. import parameters ---------------------------------------------------------------------------------
-    //1-1. boardConfig 
-    if ((fp = fopen(BOARDFILEPATH,"r")) == NULL)
-    {
-        printf("[ERROR] failed to open %s. This file should be in the same directory of SMMarble.exe.\n", BOARDFILEPATH);
-        getchar();
-        return -1;
-    }
-    
-    printf("Reading board component......\n");
-    while () //read a node parameter set
-    {
-        //store the parameter set
+    int type, c, e;
+    fp = fopen(BOARDFILEPATH, "r");
+    if (!fp) return 0;
+    while (fscanf(fp, "%199s %d %d %d", name, &type, &c, &e) == 4) {
+        if (type < 0 || type > 6 || smmdb_addTail(LISTNO_NODE, smmObj_genNode(name, type, c, e)) != 0) {
+            fclose(fp); return 0;
+        }
     }
     fclose(fp);
-    printf("Total number of board nodes : %i\n", board_nr);
-    
-    
-    
-    //2. food card config 
-    if ((fp = fopen(FOODFILEPATH,"r")) == NULL)
-    {
-        printf("[ERROR] failed to open %s. This file should be in the same directory of SMMarble.exe.\n", FOODFILEPATH);
-        return -1;
-    }
-    
-    printf("\n\nReading food card component......\n");
-    while () //read a food parameter set
-    {
-        //store the parameter set
+    board_nr = smmdb_len(LISTNO_NODE);
+    fp = fopen(FOODFILEPATH, "r");
+    if (!fp) return 0;
+    while (fscanf(fp, "%199s %d", name, &e) == 2) {
+        if (smmdb_addTail(LISTNO_FOODCARD, smmObj_genFood(name, e)) != 0) { fclose(fp); return 0; }
     }
     fclose(fp);
-    printf("Total number of food cards : %i\n", food_nr);
-    
-    
-    
-    //3. festival card config 
-    if ((fp = fopen(FESTFILEPATH,"r")) == NULL)
-    {
-        printf("[ERROR] failed to open %s. This file should be in the same directory of SMMarble.exe.\n", FESTFILEPATH);
-        return -1;
-    }
-    
-    printf("\n\nReading festival card component......\n");
-    while () //read a festival card string
-    {
-        //store the parameter set
+    food_nr = smmdb_len(LISTNO_FOODCARD);
+    fp = fopen(FESTFILEPATH, "r");
+    if (!fp) return 0;
+    while (fscanf(fp, "%199s", name) == 1) {
+        if (smmdb_addTail(LISTNO_FESTCARD, smmObj_genFestival(name)) != 0) { fclose(fp); return 0; }
     }
     fclose(fp);
-    printf("Total number of festival cards : %i\n", festival_nr);
-    
-    
-    
-    //2. Player configuration ---------------------------------------------------------------------------------
-    /*
-    do
-    {
-        //input player number to player_nr
-    }
-    while ();
-    generatePlayers();
-    */
-    
-    //3. SM Marble game starts ---------------------------------------------------------------------------------
-    while () //is anybody graduated?
-    {
-        int die_result;
-        
-        //4-1. initial printing
-        //printPlayerStatus();
-        
-        //4-2. die rolling (if not in experiment)
-        
-        
-        //4-3. go forward
-        //goForward();
+    festival_nr = smmdb_len(LISTNO_FESTCARD);
+    return board_nr > 0 && food_nr > 0 && festival_nr > 0 && smmObj_getType(smmdb_getData(LISTNO_NODE, 0)) == home;
+}
 
-		//4-4. take action at the destination node of the board
-        //actionNode();
-        
-        //4-5. next turn
-        
+static void printPlayerStatus(void)
+{
+    int i;
+    printf("\n=== Player status ===\n");
+    for (i = 0; i < player_nr; i++) {
+        printf("%s | Location: %s | Energy: %d | Credit: %d | Experiment: %s\n",
+               playerName[i], smmObj_getName(smmdb_getData(LISTNO_NODE, position[i])),
+               energy[i], credit[i], experimenting[i] ? "Yes" : "No");
     }
-    
+}
+
+int main(void)
+{
+    int i;
+    srand((unsigned)time(NULL));
+    if (!loadConfig()) { printf("Configuration error.\n"); return 1; }
+    printf("Board nodes: %d\nFood cards: %d\nFestival cards: %d\n", board_nr, food_nr, festival_nr);
+    printf("Number of players (1-10): ");
+    if (scanf("%d", &player_nr) != 1 || player_nr < 1 || player_nr > MAX_PLAYER) return 1;
+    for (i = 0; i < player_nr; i++) {
+        printf("Player %d name: ", i + 1);
+        if (scanf("%199s", playerName[i]) != 1) return 1;
+        position[i] = 0;
+        energy[i] = smmObj_getEnergy(smmdb_getData(LISTNO_NODE, 0));
+        credit[i] = experimenting[i] = 0;
+    }
+    printPlayerStatus();
     return 0;
 }
