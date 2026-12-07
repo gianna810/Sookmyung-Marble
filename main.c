@@ -12,6 +12,7 @@ static int board_nr, food_nr, festival_nr, player_nr;
 static char playerName[MAX_PLAYER][MAX_CHARNAME];
 static int position[MAX_PLAYER], energy[MAX_PLAYER];
 static int credit[MAX_PLAYER], experimenting[MAX_PLAYER];
+static int experimentGoal[MAX_PLAYER];
 
 static int loadConfig(void)
 {
@@ -72,6 +73,101 @@ static void movePlayer(int player, int die)
     printf("\n");
 }
 
+static int hasLecture(int player, const char* name)
+{
+    int list = LISTNO_OFFSET_GRADE + player;
+    for (int j = 0; j < smmdb_len(list); j++) {
+        if (strcmp(smmObj_getName(smmdb_getData(list, j)), name) == 0) return 1;
+    }
+    return 0;
+}
+
+static void actionNode(int player)
+{
+    void* node = smmdb_getData(LISTNO_NODE, position[player]);
+    int cost = smmObj_getEnergy(node);
+    char* name = smmObj_getName(node);
+    char answer[200];
+    switch (smmObj_getType(node)) {
+    case lecture:
+        if (hasLecture(player, name)) { puts("Already completed this lecture."); break; }
+        if (energy[player] < cost) { puts("Not enough energy."); break; }
+        printf("Take %s? (y/n): ", name);
+        fflush(stdout);
+        if (!fgets(answer, sizeof(answer), stdin) || (answer[0] != 'y' && answer[0] != 'Y')) break;
+        {
+            int c = smmObj_getCredit(node);
+            smmGrade_e grade = (smmGrade_e)(rand() % 9);
+            void* record = smmObj_genGrade(name, c, grade);
+            if (!record || smmdb_addTail(LISTNO_OFFSET_GRADE + player, record) != 0) {
+                free(record); puts("Could not save lecture."); break;
+            }
+            energy[player] -= cost;
+            credit[player] += c;
+            printf("Completed: %s | Credit +%d | Grade %s | Energy -%d\n", name, c, smmObj_getGradeName(grade), cost);
+        }
+        break;
+    case restaurant:
+        energy[player] += cost;
+        printf("Restaurant: energy +%d\n", cost);
+        break;
+    case laboratory:
+        puts("Laboratory visit: no new experiment.");
+        break;
+    case home:
+        puts("Home: energy already restored during movement.");
+        break;
+    case experiment:
+        for (int j = 0; j < board_nr; j++) {
+            int k = (position[player] + j) % board_nr;
+            void* lab = smmdb_getData(LISTNO_NODE, k);
+            if (smmObj_getType(lab) == laboratory) {
+                position[player] = k;
+                experimenting[player] = 1;
+                experimentGoal[player] = rand() % MAX_DIE + 1;
+                printf("Forced move: %s -> %s | Experiment goal: %d\n", name, smmObj_getName(lab), experimentGoal[player]);
+                return;
+            }
+        }
+        puts("No laboratory on board.");
+        break;
+    case foodChance:
+        {
+            void* card = smmdb_getData(LISTNO_FOODCARD, rand() % food_nr);
+            int e = smmObj_getEnergy(card);
+            energy[player] += e;
+            printf("Food card: %s | Energy %+d\n", smmObj_getName(card), e);
+        }
+        break;
+    case festival:
+        {
+            void* card = smmdb_getData(LISTNO_FESTCARD, rand() % festival_nr);
+            printf("Festival mission: %s\nComplete the mission, then press Enter: ", smmObj_getName(card));
+            fflush(stdout);
+            fgets(answer, sizeof(answer), stdin);
+        }
+        break;
+    }
+}
+
+static void playTurn(int player)
+{
+    int die = rand() % MAX_DIE + 1;
+    if (experimenting[player]) {
+        void* lab = smmdb_getData(LISTNO_NODE, position[player]);
+        int cost = smmObj_getEnergy(lab);
+        energy[player] -= cost;
+        printf("Experiment: rolled %d, goal %d, energy -%d\n", die, experimentGoal[player], cost);
+        if (die >= experimentGoal[player]) {
+            experimenting[player] = 0;
+            puts("Experiment successful. Movement resumes next turn.");
+        } else puts("Experiment failed. Stay in laboratory.");
+        return;
+    }
+    movePlayer(player, die);
+    actionNode(player);
+}
+
 int main(void)
 {
     int i;
@@ -97,9 +193,9 @@ int main(void)
         fflush(stdout);
         if (!fgets(command, sizeof(command), stdin) || command[0] == 'q') break;
         if (command[0] != '\n') continue;
-        movePlayer(i, rand() % MAX_DIE + 1);
+        playTurn(i);
         i = (i + 1) % player_nr;
     }
-    printf("Movement test finished.\n");
+    printf("Game event test finished.\n");
     return 0;
 }

@@ -6,74 +6,37 @@ Number of players (1-10): Player 1 name: Player 2 name:
 Eunji | Location: 우리집 | Energy: 18 | Credit: 0 | Experiment: No
 Mina | Location: 우리집 | Energy: 18 | Credit: 0 | Experiment: No
 
-Eunji's turn. Press Enter to roll or q to quit: Eunji rolled 2
-Route: 우리집 -> 일반물리1 -> 까페
+Eunji's turn. Press Enter to roll or q to quit: Eunji rolled 6
+Route: 우리집 -> 일반물리1 -> 까페 -> 신호및시스템 -> 점심시간 -> 전자기학 -> 버거집
+Restaurant: energy +6
 
 === Player status ===
-Eunji | Location: 까페 | Energy: 18 | Credit: 0 | Experiment: No
+Eunji | Location: 버거집 | Energy: 24 | Credit: 0 | Experiment: No
+Mina | Location: 우리집 | Energy: 18 | Credit: 0 | Experiment: No
+
+Mina's turn. Press Enter to roll or q to quit: 
+=== Player status ===
+Eunji | Location: 버거집 | Energy: 24 | Credit: 0 | Experiment: No
 Mina | Location: 우리집 | Energy: 18 | Credit: 0 | Experiment: No
 
 Mina's turn. Press Enter to roll or q to quit: Mina rolled 1
 Route: 우리집 -> 일반물리1
-
+Take 일반물리1? (y/n): 
 === Player status ===
-Eunji | Location: 까페 | Energy: 18 | Credit: 0 | Experiment: No
+Eunji | Location: 버거집 | Energy: 24 | Credit: 0 | Experiment: No
 Mina | Location: 일반물리1 | Energy: 18 | Credit: 0 | Experiment: No
 
-Eunji's turn. Press Enter to roll or q to quit: Eunji rolled 4
-Route: 까페 -> 신호및시스템 -> 점심시간 -> 전자기학 -> 버거집
-
-=== Player status ===
-Eunji | Location: 버거집 | Energy: 18 | Credit: 0 | Experiment: No
-Mina | Location: 일반물리1 | Energy: 18 | Credit: 0 | Experiment: No
-
-Mina's turn. Press Enter to roll or q to quit: Mina rolled 5
-Route: 일반물리1 -> 까페 -> 신호및시스템 -> 점심시간 -> 전자기학 -> 버거집
-
-=== Player status ===
-Eunji | Location: 버거집 | Energy: 18 | Credit: 0 | Experiment: No
-Mina | Location: 버거집 | Energy: 18 | Credit: 0 | Experiment: No
-
-Eunji's turn. Press Enter to roll or q to quit: Eunji rolled 5
-Route: 버거집 -> 프로그래밍 -> 전자공학실험실 -> 물성전자 -> 학교축제 -> 통신이론
-
-=== Player status ===
-Eunji | Location: 통신이론 | Energy: 18 | Credit: 0 | Experiment: No
-Mina | Location: 버거집 | Energy: 18 | Credit: 0 | Experiment: No
-
-Mina's turn. Press Enter to roll or q to quit: Mina rolled 6
+Eunji's turn. Press Enter to roll or q to quit: Eunji rolled 6
 Route: 버거집 -> 프로그래밍 -> 전자공학실험실 -> 물성전자 -> 학교축제 -> 통신이론 -> 실험시간
+Forced move: 실험시간 -> 전자공학실험실 | Experiment goal: 4
 
 === Player status ===
-Eunji | Location: 통신이론 | Energy: 18 | Credit: 0 | Experiment: No
-Mina | Location: 실험시간 | Energy: 18 | Credit: 0 | Experiment: No
+Eunji | Location: 전자공학실험실 | Energy: 24 | Credit: 0 | Experiment: Yes
+Mina | Location: 일반물리1 | Energy: 18 | Credit: 0 | Experiment: No
 
-Eunji's turn. Press Enter to roll or q to quit: Eunji rolled 2
-Route: 통신이론 -> 실험시간 -> 회로이론
-
+Mina's turn. Press Enter to roll or q to quit: 
 === Player status ===
-Eunji | Location: 회로이론 | Energy: 18 | Credit: 0 | Experiment: No
-Mina | Location: 실험시간 | Energy: 18 | Credit: 0 | Experiment: No
+Eunji | Location: 전자공학실험실 | Energy: 24 | Credit: 0 | Experiment: Yes
+Mina | Location: 일반물리1 | Energy: 18 | Credit: 0 | Experiment: No
 
-Mina's turn. Press Enter to roll or q to quit: Mina rolled 4
-Route: 실험시간 -> 회로이론 -> 간식시간 -> 전자회로 -> 우리집
-
-=== Player status ===
-Eunji | Location: 회로이론 | Energy: 18 | Credit: 0 | Experiment: No
-Mina | Location: 우리집 | Energy: 36 | Credit: 0 | Experiment: No
-
-Eunji's turn. Press Enter to roll or q to quit: Eunji rolled 2
-Route: 회로이론 -> 간식시간 -> 전자회로
-
-=== Player status ===
-Eunji | Location: 전자회로 | Energy: 18 | Credit: 0 | Experiment: No
-Mina | Location: 우리집 | Energy: 36 | Credit: 0 | Experiment: No
-
-Mina's turn. Press Enter to roll or q to quit: Mina rolled 4
-Route: 우리집 -> 일반물리1 -> 까페 -> 신호및시스템 -> 점심시간
-
-=== Player status ===
-Eunji | Location: 전자회로 | Energy: 18 | Credit: 0 | Experiment: No
-Mina | Location: 점심시간 | Energy: 36 | Credit: 0 | Experiment: No
-
-Eunji's turn. Press Enter to roll or q to quit: Movement test finished.
+Mina's turn. Press Enter to roll or q to quit: Game event test finished.
